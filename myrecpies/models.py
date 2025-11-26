@@ -13,6 +13,9 @@ class Recipe(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     recipe_image = models.ImageField(upload_to="recepie")
     youtube_link = models.URLField(blank=True, null=True)  # New field for YouTube link
+
+    def __str_self(self):
+        return self.recipe_name
     
     def average_rating(self):
         total_ratings = Rating.objects.filter(recipe_name=self).count()
